@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Visita - Sistema de Ovitrampas</title>
+    <link rel="stylesheet" href="styles/visit.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Registro de Visita - Sistema de Ovitrampas</h1>
+            <div class="user-info">
+                <span id="welcomeMessage">Bem-vindo, <span id="usernameDisplay"></span>!</span>
+                <button id="logoutBtn" class="logout-btn">Sair</button>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="region.html">Região</a></li>
+            <li><a href="#" class="active">Visita</a></li>
+        </ul>
+    </nav>
+    
+    <main class="visit-main">
+        <div class="visit-form-container">
+            <h2>Formulário de Visita - <span id="houseInfo"></span></h2>
+            
+            <form id="visitForm" class="visit-form">
+                <div class="form-section">
+                    <h3>Dados da Visita</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="visitDate">Data da Visita:</label>
+                            <input type="date" id="visitDate" name="visitDate" required>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="agent">Agente Responsável:</label>
+                            <select id="agent" name="agent" required>
+                                <option value="">Selecione...</option>
+                                <option value="agente1">Agente 1</option>
+                                <option value="agente2">Agente 2</option>
+                                <option value="agente3">Agente 3</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="visitType">Tipo de Visita:</label>
+                        <select id="visitType" name="visitType" required>
+                            <option value="">Selecione...</option>
+                            <option value="rotineira">Rotineira</option>
+                            <option value="manutencao">Manutenção</option>
+                            <option value="inspecao">Inspeção</option>
+                            <option value="instalacao">Instalação</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Condições da Ovitrampa</h3>
+                    
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="trapCondition">Estado Geral:</label>
+                            <select id="trapCondition" name="trapCondition" required>
+                                <option value="">Selecione...</option>
+                                <option value="boa">Boa</option>
+                                <option value="regular">Regular</option>
+                                <option value="ruim">Ruim</option>
+                                <option value="danificada">Danificada</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="waterLevel">Nível da Água:</label>
+                            <select id="waterLevel" name="waterLevel" required>
+                                <option value="">Selecione...</option>
+                                <option value="adequado">Adequado</option>
+                                <option value="alto">Alto</option>
+                                <option value="baixo">Baixo</option>
+                                <option value="seca">Seca</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="larvaeFound">Larvas Encontradas:</label>
+                        <select id="larvaeFound" name="larvaeFound" required>
+                            <option value="nao">Não</option>
+                            <option value="sim">Sim</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group" id="larvaeCountGroup" style="display: none;">
+                        <label for="larvaeCount">Quantidade Estimada:</label>
+                        <input type="number" id="larvaeCount" name="larvaeCount" min="0" max="1000">
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Fotos da Visita</h3>
+                    <div class="photo-upload">
+                        <input type="file" id="photos" name="photos" accept="image/*" multiple>
+                        <label for="photos" class="upload-label">Selecione fotos para upload</label>
+                        <div class="preview-container" id="previewContainer"></div>
+                    </div>
+                </div>
+                
+                <div class="form-section">
+                    <h3>Observações</h3>
+                    <div class="form-group">
+                        <textarea id="observations" name="observations" rows="4" placeholder="Descreva detalhes importantes da visita..."></textarea>
+                    </div>
+                </div>
+                
+                <div class="form-actions">
+                    <button type="submit" class="btn-save">Salvar Visita</button>
+                    <button type="button" class="btn-cancel" onclick="window.history.back()">Cancelar</button>
+                </div>
+            </form>
+        </div>
+    </main>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/visit.js"></script>
+</body>
+</html>
