@@ -1,0 +1,17 @@
+```
+node_modules/
+package-lock.json
+.env
+.env.local
+*.env.*
+*.log
+*.tmp
+*.swp
+.vscode/
+.idea/
+dist/
+build/
+*.pyc
+__pycache__/
+
+```

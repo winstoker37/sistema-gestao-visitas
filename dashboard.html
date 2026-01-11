@@ -1,0 +1,72 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistema de Ovitrampas</title>
+    <link rel="stylesheet" href="styles/dashboard.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1>Sistema de Gestão de Ovitrampas - UBS Cidade Alta</h1>
+            <div class="user-info">
+                <span id="welcomeMessage">Bem-vindo, <span id="usernameDisplay"></span>!</span>
+                <button id="logoutBtn" class="logout-btn">Sair</button>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <ul>
+            <li><a href="#dashboard" class="active">Dashboard</a></li>
+            <li><a href="#regions">Regiões</a></li>
+            <li><a href="#visits">Visitas</a></li>
+            <li><a href="#reports">Relatórios</a></li>
+        </ul>
+    </nav>
+    
+    <main class="dashboard-main">
+        <section class="region-selection">
+            <h2>Selecione uma Região</h2>
+            <div class="region-cards">
+                <div class="region-card" onclick="goToRegion('ipanema')">
+                    <img src="https://via.placeholder.com/400x300/4CAF50/FFFFFF?text=Ipanema" alt="Região Ipanema">
+                    <h3>Ipanema</h3>
+                    <p>Clique para gerenciar ovitrampas na região de Ipanema</p>
+                </div>
+                <div class="region-card" onclick="goToRegion('taruma')">
+                    <img src="https://via.placeholder.com/400x300/2196F3/FFFFFF?text=Tarumã" alt="Região Tarumã">
+                    <h3>Tarumã</h3>
+                    <p>Clique para gerenciar ovitrampas na região de Tarumã</p>
+                </div>
+            </div>
+        </section>
+        
+        <section class="stats-section">
+            <h2>Estatísticas</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <h3>Ovitrampas Ativas</h3>
+                    <p class="stat-number" id="activeTraps">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Visitas Realizadas</h3>
+                    <p class="stat-number" id="completedVisits">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Regiões Monitoradas</h3>
+                    <p class="stat-number" id="monitoredRegions">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Agentes Ativos</h3>
+                    <p class="stat-number" id="activeAgents">0</p>
+                </div>
+            </div>
+        </section>
+    </main>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

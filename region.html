@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Região - Sistema de Ovitrampas</title>
+    <link rel="stylesheet" href="styles/region.css">
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <h1 id="regionTitle">Região - Sistema de Ovitrampas</h1>
+            <div class="user-info">
+                <span id="welcomeMessage">Bem-vindo, <span id="usernameDisplay"></span>!</span>
+                <button id="logoutBtn" class="logout-btn">Sair</button>
+            </div>
+        </div>
+    </header>
+    
+    <nav class="main-nav">
+        <ul>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="#" class="active" id="currentRegionNav">Região</a></li>
+            <li><a href="#houses">Casas</a></li>
+            <li><a href="#map">Mapa</a></li>
+            <li><a href="#visits">Visitas</a></li>
+        </ul>
+    </nav>
+    
+    <main class="region-main">
+        <div class="sidebar">
+            <h3>Casas na Região</h3>
+            <div class="house-list" id="houseList">
+                <!-- As casas serão carregadas dinamicamente -->
+            </div>
+        </div>
+        
+        <div class="content-area">
+            <div class="map-container">
+                <h3>Mapa da Região</h3>
+                <div id="map" style="height: 500px; width: 100%; background-color: #eee;">
+                    <!-- O Google Maps será integrado aqui -->
+                    <p>Mapa interativo com localização das casas</p>
+                </div>
+            </div>
+            
+            <div class="house-details" id="houseDetails" style="display: none;">
+                <h3>Detalhes da Casa</h3>
+                <div class="house-info">
+                    <p><strong>ID:</strong> <span id="houseId"></span></p>
+                    <p><strong>Endereço:</strong> <span id="houseAddress"></span></p>
+                    <p><strong>Status:</strong> <span id="houseStatus"></span></p>
+                    <p><strong>Coordenadas:</strong> <span id="houseCoords"></span></p>
+                </div>
+                
+                <div class="house-actions">
+                    <button id="visitBtn" class="action-btn">Registrar Visita</button>
+                    <button id="photosBtn" class="action-btn">Ver Fotos</button>
+                    <button id="formBtn" class="action-btn">Formulário de Visita</button>
+                </div>
+            </div>
+        </div>
+    </main>
+    
+    <script src="js/auth.js"></script>
+    <script src="js/region.js"></script>
+</body>
+</html>
